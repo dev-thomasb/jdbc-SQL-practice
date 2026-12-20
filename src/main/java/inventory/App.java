@@ -9,9 +9,9 @@ public class App {
 
         //Establishes a new Database Object and returns the connection
         Database db = new Database();
-        Scanner scn = new Scanner(System.in);
 
         try (Connection conn = db.getConnection()) {
+            Scanner scn = new Scanner(System.in);
             ItemDAO dao = new ItemDAO(conn);
 
             int choice;
