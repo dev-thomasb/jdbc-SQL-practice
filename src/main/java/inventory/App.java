@@ -1,5 +1,6 @@
 package inventory;
 import inventory.db.*;
+import inventory.userInput.ConsoleInput;
 
 import java.sql.*;
 import java.util.Scanner;
@@ -9,15 +10,31 @@ public class App {
 
         //Establishes a new Database Object and returns the connection
         Database db = new Database();
+        Scanner scn = new Scanner(System.in);
+        ConsoleInput input = new ConsoleInput(scn);
 
         try (Connection conn = db.getConnection()) {
-            Scanner scn = new Scanner(System.in);
             ItemDAO dao = new ItemDAO(conn);
+            boolean exitProgram = false;
 
-            int choice;
-            do {
+            while(!exitProgram) {
                 displayMenu();
-                choice = Integer.parseInt(scn.nextLine());
+                int choice = input.readInt("\tEnter your selection ", 0, 4);
+
+                switch(choice){
+                    case 1 -> dao.viewItems();
+                    //case 2 -> dao.addItem(dao, input);
+                    //case 3 -> dao.removeItem(dao, input);
+                    case 4 -> System.out.println("\tHighest total price is (coming soon)");
+                    case 0 -> {
+                        System.out.println("\tProgram exiting");
+                        exitProgram = true;
+                }
+
+            }
+            /*do {
+                displayMenu();
+                int choice = readInt(scn, 0, 4);
 
                 switch (choice) {
                     //View all items in database
@@ -34,10 +51,10 @@ public class App {
                         int itemQuantity = Integer.parseInt(scn.nextLine());
 
                         dao.addItem(itemName, itemPrice, itemQuantity);
-                        break;
+                    break;
+
                     //Removes item from database & prints how many times it was deleted
                     case 3:
-
                         System.out.print("\tWhat is the name of the item: ");
                         String toDelete = scn.nextLine();
                         int deleted = dao.deleteItemByName(toDelete);
@@ -49,15 +66,21 @@ public class App {
                             System.out.println("\tRemoved " + deleted + " item(s) named " + toDelete);
                         }
                         break;
+                    case 4:
+                        System.out.println("\t Highest total price is ");
+                        break;
 
                     case 0:
                         System.out.println("\tProgram exiting");
+                        exitProgram = true;
                         break;
 
                     default:
                         System.out.println("Not a valid option please try again");
                 }
-            } while (choice != 0);
+            } while (exitProgram != true);
+
+            */
         }
         catch (SQLException e) {
             e.printStackTrace();
@@ -75,4 +98,5 @@ public class App {
         System.out.println("\t--[0] Exit program");
         System.out.print("\t Enter your selection: ");
     }
+
 }
