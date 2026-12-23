@@ -1,8 +1,10 @@
 package inventory;
 import inventory.db.*;
+import inventory.models.Item;
 import inventory.userInput.ConsoleInput;
 
 import java.sql.*;
+import java.util.ArrayList;
 import java.util.Scanner;
 public class App {
 
@@ -22,7 +24,14 @@ public class App {
                 int choice = input.readInt("\tEnter your selection ", 0, 4);
 
                 switch (choice) {
-                    case 1 -> dao.getAllItems();
+                    case 1 -> {
+                        ArrayList<Item> items = dao.getAllItems();
+                        if (items.isEmpty()) {
+                            System.out.println("No items to display");
+                        }
+                        //For each item, toString item
+                        items.forEach(item -> System.out.println(item));
+                    }
                     //case 2 -> dao.addItem(dao, input);
                     //case 3 -> dao.removeItem(dao, input);
                     case 4 -> System.out.println("\tHighest total price is (coming soon)");
