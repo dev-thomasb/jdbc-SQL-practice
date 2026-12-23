@@ -13,8 +13,8 @@ public class ConsoleInput {
     //Returns any integer and reprints prompt if invalid response
     public int readInt(String text) {
         while(true) {
-            //Prints the question again
-            System.out.println(text);
+            //Prints the question
+            System.out.print(text);
             try{
                 return Integer.parseInt(scn.nextLine().trim());
             }
@@ -42,7 +42,7 @@ public class ConsoleInput {
 
     public double readDouble(String text) {
         while(true) {
-            System.out.println(text);
+            System.out.print(text);
             try {
                 return Double.parseDouble(text.trim());
             }
@@ -54,7 +54,7 @@ public class ConsoleInput {
 
     public String readLine(String text) {
         while(true) {
-            System.out.println(text);
+            System.out.print(text);
             String s = scn.nextLine().trim();
             if(!s.isEmpty()) {
                 return s;
@@ -66,7 +66,7 @@ public class ConsoleInput {
     //Better for money values
     public BigDecimal readMoney(String text) {
         while(true) {
-            System.out.println(text);
+            System.out.print(text);
             try {
                 BigDecimal value = new BigDecimal(scn.nextLine().trim());
                 if (value.signum() < 0) {

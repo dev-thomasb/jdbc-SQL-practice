@@ -17,21 +17,21 @@ public class App {
             ItemDAO dao = new ItemDAO(conn);
             boolean exitProgram = false;
 
-            while(!exitProgram) {
+            while (!exitProgram) {
                 displayMenu();
                 int choice = input.readInt("\tEnter your selection ", 0, 4);
 
-                switch(choice){
-                    case 1 -> dao.viewItems();
+                switch (choice) {
+                    case 1 -> dao.getAllItems();
                     //case 2 -> dao.addItem(dao, input);
                     //case 3 -> dao.removeItem(dao, input);
                     case 4 -> System.out.println("\tHighest total price is (coming soon)");
                     case 0 -> {
                         System.out.println("\tProgram exiting");
                         exitProgram = true;
-                }
+                    }
 
-            }
+                }
             /*do {
                 displayMenu();
                 int choice = readInt(scn, 0, 4);
@@ -80,15 +80,18 @@ public class App {
                 }
             } while (exitProgram != true);
 
-            */
+
         }
         catch (SQLException e) {
             e.printStackTrace();
         }
+        */
 
-
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
-
     public static void displayMenu() {
         System.out.println("\n\t--SCHOOL ITEM DATABASE--");
         System.out.println();
@@ -96,7 +99,6 @@ public class App {
         System.out.println("\t--[2] Add item");
         System.out.println("\t--[3] Remove item");
         System.out.println("\t--[0] Exit program");
-        System.out.print("\t Enter your selection: ");
     }
 
 }

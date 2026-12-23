@@ -9,11 +9,13 @@ public class Item {
     private int quantity;
 
     public Item(int id, String name, BigDecimal price, int quantity) {
-        this.id = id;
-        this.name = name;
-        this.price = price;
-        this.quantity = quantity;
+        setId(id);
+        setName(name);
+        setPrice(price);
+        setQuantity(quantity);
     }
+
+    public Item(){}
 
     public BigDecimal getTotalPrice() {
         return price.multiply(BigDecimal.valueOf(quantity));
@@ -32,6 +34,12 @@ public class Item {
         return quantity;
     }
 
+    public void setId(int id) {
+        if (id < 0) {
+            throw new IllegalArgumentException("\tID can't be negative");
+        }
+        this.id = id;
+    }
     public void setName(String name) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("\tName can't be empty");

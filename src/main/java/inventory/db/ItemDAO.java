@@ -3,6 +3,7 @@ package inventory.db;
 import inventory.db.Database;
 import inventory.models.Item;
 
+import java.math.BigDecimal;
 import java.sql.*;
 import java.util.ArrayList;
 
@@ -14,15 +15,20 @@ public class ItemDAO {
         this.conn = conn;
     }
 
-    public void getAllItems() throws SQLException{
+    public ArrayList<Item> getAllItems() throws SQLException{
         String query = "SELECT id, name, price, quantity FROM items";
         ArrayList<Item> items = new ArrayList<>();
         try(Statement stmt = conn.createStatement()) {
             ResultSet rs = stmt.executeQuery(query);
-
             while(rs.next()) {
-                //ToDO convert the ResultSet into an item
+                Item i = new Item();
+                i.setId(rs.getInt("id"));
+                i.setName(rs.getString("name"));
+                i.setPrice(rs.getBigDecimal("price"));
+                i.setQuantity(rs.getInt("quantity"));
+                items.add(i);
             }
+            return items;
         }
     }
 
@@ -51,11 +57,11 @@ public class ItemDAO {
         System.out.println();
     }
 
-    public void addItem(String name, double price, int quantity) {
+    public void addItem(String name, BigDecimal price, int quantity) {
         String query = "INSERT INTO items (name, price, quantity) VALUES (?, ?, ?)";
         try (PreparedStatement ps = conn.prepareStatement(query)){
             ps.setString(1, name);
-            ps.setDouble(2, price);
+            ps.setBigDecimal(2, price);
             ps.setInt(3, quantity);
             ps.executeUpdate();
         }
