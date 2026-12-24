@@ -3,8 +3,10 @@ import inventory.db.*;
 import inventory.models.Item;
 import inventory.userInput.ConsoleInput;
 
+import java.math.BigDecimal;
 import java.sql.*;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Scanner;
 public class App {
 
@@ -32,70 +34,35 @@ public class App {
                         //For each item, toString item
                         items.forEach(item -> System.out.println(item));
                     }
-                    //case 2 -> dao.addItem(dao, input);
-                    //case 3 -> dao.removeItem(dao, input);
-                    case 4 -> System.out.println("\tHighest total price is (coming soon)");
+
+                    case 2 -> {
+                        String name = input.readLine("\t What is the name of your item? ");
+                        BigDecimal price = input.readMoney("\t What is the price of your item? ");
+                        int quantity = input.readInt("What is the quantity? ");
+                        dao.addItem(name, price, quantity);
+                    }
+                    case 3 -> {
+                        String name = input.readLine("\t What is the name of the item? ");
+                        int rowsDeleted = dao.deleteItemByName(name);
+                        if (rowsDeleted > 0) {
+                            System.out.println(name + " has been deleted from " + rowsDeleted + " rows");
+                        }
+                        else {
+                            System.out.println("No item " + name + " exists, please check your spelling");
+                        }
+                    }
+                    case 4 -> dao.getAllItems().stream()
+                            .max(Comparator.comparing(Item::getTotalPrice))
+                            .ifPresentOrElse(
+                                    item -> System.out.println("\tHighest total:" + item),
+                                    () -> System.out.println("\tNo items to display")
+                            );
                     case 0 -> {
                         System.out.println("\tProgram exiting");
                         exitProgram = true;
                     }
 
                 }
-            /*do {
-                displayMenu();
-                int choice = readInt(scn, 0, 4);
-
-                switch (choice) {
-                    //View all items in database
-                    case 1:
-                        dao.viewItems();
-                        break;
-                    //Adds item to database
-                    case 2:
-                        System.out.print("\tWhat is the name of the item: ");
-                        String itemName = scn.nextLine();
-                        System.out.print("\tWhat is the price of the item: ");
-                        double itemPrice = Double.parseDouble(scn.nextLine());
-                        System.out.print("\tWhat is the quantity: ");
-                        int itemQuantity = Integer.parseInt(scn.nextLine());
-
-                        dao.addItem(itemName, itemPrice, itemQuantity);
-                    break;
-
-                    //Removes item from database & prints how many times it was deleted
-                    case 3:
-                        System.out.print("\tWhat is the name of the item: ");
-                        String toDelete = scn.nextLine();
-                        int deleted = dao.deleteItemByName(toDelete);
-                        if (deleted == 0) {
-                            System.out.println("\tThere was no item " + toDelete +
-                                    "\n\tPlease check your spelling and/or enter a valid choice");
-                        }
-                        else{
-                            System.out.println("\tRemoved " + deleted + " item(s) named " + toDelete);
-                        }
-                        break;
-                    case 4:
-                        System.out.println("\t Highest total price is ");
-                        break;
-
-                    case 0:
-                        System.out.println("\tProgram exiting");
-                        exitProgram = true;
-                        break;
-
-                    default:
-                        System.out.println("Not a valid option please try again");
-                }
-            } while (exitProgram != true);
-
-
-        }
-        catch (SQLException e) {
-            e.printStackTrace();
-        }
-        */
-
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);
@@ -107,6 +74,7 @@ public class App {
         System.out.println("\t--[1] Display items");
         System.out.println("\t--[2] Add item");
         System.out.println("\t--[3] Remove item");
+        System.out.println("\t--[4] Display highest valued item");
         System.out.println("\t--[0] Exit program");
     }
 
