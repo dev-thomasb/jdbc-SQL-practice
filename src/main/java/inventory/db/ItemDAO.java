@@ -6,6 +6,7 @@ import inventory.models.Item;
 import java.math.BigDecimal;
 import java.sql.*;
 import java.util.ArrayList;
+import java.util.List;
 
 //Item Data Access Object
 public class ItemDAO {
@@ -32,29 +33,28 @@ public class ItemDAO {
         }
     }
 
-    public void findItem(String name) {
+    public List<Item> findItem(String name) {
         //This type of query prevents SQL Injection
         String query = "SELECT name, price, quantity FROM items WHERE name LIKE ?";
+        List<Item> items = new ArrayList<Item>();
         try (PreparedStatement stmt = conn.prepareStatement(query)) {
             stmt.setString(1, "%" + name + "%");
 
             try (ResultSet result = stmt.executeQuery()) {
                 while (result.next()) {
-                    String itemName = result.getString("name");
-                    double itemPrice = result.getDouble("price");
-                    int itemQuantity = result.getInt("quantity");
-
-                    System.out.println("Item: " + itemName + " "
-                            + "Price: " + itemPrice + " "
-                            + "Quantity: " + itemQuantity);
+                    items.add(new Item(result.getInt("id"),
+                            result.getString("name"),
+                            result.getBigDecimal("price"),
+                            result.getInt("quantity")));
                 }
             }
+
         }
         catch (SQLException e) {
             e.printStackTrace();
         }
-        //Newline
-        System.out.println();
+
+        return items;
     }
 
     public void addItem(String name, BigDecimal price, int quantity) {

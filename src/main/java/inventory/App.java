@@ -38,7 +38,7 @@ public class App {
                     case 2 -> {
                         String name = input.readLine("\t What is the name of your item? ");
                         BigDecimal price = input.readMoney("\t What is the price of your item? ");
-                        int quantity = input.readInt("What is the quantity? ");
+                        int quantity = input.readInt("\tWhat is the quantity? ", 0);
                         dao.addItem(name, price, quantity);
                     }
                     case 3 -> {
@@ -65,7 +65,9 @@ public class App {
                 }
             }
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            System.out.println("Database error: " + e.getMessage());
+        } catch (Exception e) {
+            System.out.println("Unexpected error: " + e.getMessage());
         }
     }
     public static void displayMenu() {

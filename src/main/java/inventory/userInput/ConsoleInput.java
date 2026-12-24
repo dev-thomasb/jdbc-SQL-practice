@@ -39,6 +39,10 @@ public class ConsoleInput {
             }
         }
     }
+    //Reads int with just a minimum value
+    public int readInt(String text, int min) {
+        return readInt(text, min, Integer.MAX_VALUE);
+    }
 
     public double readDouble(String text) {
         while(true) {
