@@ -33,7 +33,7 @@ public class ItemDAO {
         }
     }
 
-    public List<Item> findItem(String name) {
+    public List<Item> findItem(String name) throws SQLException{
         //This type of query prevents SQL Injection
         String query = "SELECT name, price, quantity FROM items WHERE name LIKE ?";
         List<Item> items = new ArrayList<Item>();
@@ -50,23 +50,16 @@ public class ItemDAO {
             }
 
         }
-        catch (SQLException e) {
-            e.printStackTrace();
-        }
-
         return items;
     }
 
-    public void addItem(String name, BigDecimal price, int quantity) {
+    public void addItem(String name, BigDecimal price, int quantity) throws SQLException{
         String query = "INSERT INTO items (name, price, quantity) VALUES (?, ?, ?)";
         try (PreparedStatement ps = conn.prepareStatement(query)){
             ps.setString(1, name);
             ps.setBigDecimal(2, price);
             ps.setInt(3, quantity);
             ps.executeUpdate();
-        }
-        catch (SQLException e) {
-            e.printStackTrace();
         }
     }
 
