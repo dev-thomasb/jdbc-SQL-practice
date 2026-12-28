@@ -7,6 +7,7 @@ import java.math.BigDecimal;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.List;
 import java.util.Scanner;
 public class App {
 
@@ -57,6 +58,16 @@ public class App {
                                     item -> System.out.println("\tHighest total:" + item),
                                     () -> System.out.println("\tNo items to display")
                             );
+                    case 5 -> {
+                        String itemName = input.readLine("What is the name of the item you're trying to find?");
+                        List<Item> matches = dao.findItem(itemName);
+
+                        if (matches.isEmpty()) {
+                            System.out.println("\t There are no items with " + itemName + " in the database ");
+                        } else {
+                            matches.forEach(item -> System.out.println(item));
+                        }
+                    }
                     case 0 -> {
                         System.out.println("\tProgram exiting");
                         exitProgram = true;
@@ -77,6 +88,7 @@ public class App {
         System.out.println("\t--[2] Add item");
         System.out.println("\t--[3] Remove item");
         System.out.println("\t--[4] Display highest valued item");
+        System.out.println("\t--[5] Find item");
         System.out.println("\t--[0] Exit program");
     }
 
