@@ -1,7 +1,6 @@
 package inventory.models;
 
 import java.math.BigDecimal;
-//Right now item does nothing
 public class Item {
     private int id;
     private String name;

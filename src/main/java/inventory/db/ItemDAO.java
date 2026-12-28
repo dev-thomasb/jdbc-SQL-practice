@@ -35,7 +35,7 @@ public class ItemDAO {
 
     public List<Item> findItem(String name) throws SQLException{
         //This type of query prevents SQL Injection
-        String query = "SELECT name, price, quantity FROM items WHERE name LIKE ?";
+        String query = "SELECT id, name, price, quantity FROM items WHERE name LIKE ?";
         List<Item> items = new ArrayList<Item>();
         try (PreparedStatement stmt = conn.prepareStatement(query)) {
             stmt.setString(1, "%" + name + "%");

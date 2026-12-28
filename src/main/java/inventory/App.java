@@ -24,8 +24,9 @@ public class App {
 
             while (!exitProgram) {
                 displayMenu();
-                int choice = input.readInt("\tEnter your selection ", 0, 4);
+                int choice = input.readInt("\tEnter your selection ", 0, 5);
 
+                try {
                 switch (choice) {
                     case 1 -> {
                         ArrayList<Item> items = dao.getAllItems();
@@ -74,9 +75,12 @@ public class App {
                     }
 
                 }
+                } catch (SQLException e) {
+                    System.out.println("\tDatabase error: " + e.getMessage());
+                }
             }
         } catch (SQLException e) {
-            System.out.println("Database error: " + e.getMessage());
+            System.out.println("Could not connect to database: " + e.getMessage());
         } catch (Exception e) {
             System.out.println("Unexpected error: " + e.getMessage());
         }
