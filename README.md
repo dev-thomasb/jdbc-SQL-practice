@@ -1,6 +1,6 @@
 ## JDBC Practice
 A basic CLI java program that uses JDBC and mysql to add, save, and remove items to an inventory
-Last updated 12/23/26
+Last updated 12/27/26
 
 ## How it works: 
 - App.java: runs the main logic
